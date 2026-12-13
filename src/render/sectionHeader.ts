@@ -9,6 +9,7 @@ import type { SectionNumeral } from "../model/index";
 import { AssetBuilder, PALETTE, type RenderedAsset } from "./svg";
 import { drawText, round, textWidth } from "./draw";
 import { sectionFile, idOf } from "./filenames";
+import { sprig } from "./sakura";
 
 const W = 840;
 const H = 112;
@@ -21,6 +22,7 @@ export const SECTION_TITLES: Record<SectionId, { en: string; jp: string }> = {
   honors: { en: "HONORS", jp: "栄誉" },
   "battle-log": { en: "BATTLE LOG", jp: "戦績" },
 };
+
 
 /** A rough, tapered horizontal brush stroke as an SVG path. */
 function brushStroke(x: number, y: number, w: number, h: number, fill: string): string {
@@ -75,5 +77,9 @@ export function renderSectionHeader(section: SectionNumeral, fonts: FontSet): Re
     field: "section",
   });
 
+  // One small sprig in the right-hand margin (Req 16.4); position is shared, variation is tiny.
+  b.useSakura();
+  b.raw(sprig(Object.keys(SECTION_TITLES).indexOf(section.id), W, H));
   return b.build();
 }
+

@@ -4,7 +4,7 @@ import { parseConfig } from "../src/config/load";
 import { sampleStats } from "../src/sample/sampleStats";
 import { fonts, validConfigInput } from "./fixtures";
 import { renderHeroBanner } from "../src/render/heroBanner";
-import { renderStatusTicker } from "../src/render/statusTicker";
+import { renderStatusTicker, lineCycleSeconds, TYPE_CPS, DELETE_CPS, HOLD_S, BLINK_PERIOD_S } from "../src/render/statusTicker";
 import { renderFooterBanner } from "../src/render/footerBanner";
 
 const F = fonts();
@@ -54,18 +54,52 @@ describe("Animation timing (Req 2.5, 3.2, 3.3, 12.1, 12.3, 12.6)", () => {
     expect(styleOf(hero.svg)).toMatch(/\.stroke\{[^}]*stroke-dashoffset:0/);
   });
 
-  it("holds each ticker line >=2.5s and keeps transitions <=0.4s (Req 3.2, 3.3)", () => {
+  it("types, holds >=2s, deletes faster than typing, and derives each line's cycle from its character count (Req 3.2, 3.3)", () => {
     const style = styleOf(status.svg);
-    const cycle = parseFloat((/tick0\s+([\d.]+)s/.exec(style) as RegExpExecArray)[1]);
-    const stops = opacityStops(keyframeBody(style, "tick0"));
-    const on = stops.filter((s) => s.op >= 0.999).map((s) => s.pct);
-    const dwell = ((Math.max(...on) - Math.min(...on)) / 100) * cycle;
-    const offAfter = Math.min(...stops.filter((s) => s.op <= 0.001 && s.pct > Math.max(...on)).map((s) => s.pct));
-    const transition = ((offAfter - Math.max(...on)) / 100) * cycle;
-    expect(dwell).toBeGreaterThanOrEqual(2.5);
-    expect(transition).toBeLessThanOrEqual(0.4);
+    const counts = vm.status.map((l) => [...l].length);
+    const total = counts.reduce((n, c) => n + lineCycleSeconds(c), 0);
+    const cycle = parseFloat((/animation:adv\s+([\d.]+)s/.exec(style) as RegExpExecArray)[1]);
+    expect(cycle).toBeCloseTo(total, 2);
+    expect(TYPE_CPS).toBeGreaterThanOrEqual(14);
+    expect(TYPE_CPS).toBeLessThanOrEqual(18);
+    expect(DELETE_CPS).toBeGreaterThan(TYPE_CPS);
+    expect(HOLD_S).toBeGreaterThanOrEqual(2);
+    // Cursor/cover stops of the first line: one per typed char, then one per deleted char.
+    const stops = [...keyframeBody(style, "adv").matchAll(/([\d.]+)%\{transform:translateX\(([\d.]+)px\)\}/g)].map((m) => ({ t: (parseFloat(m[1]) / 100) * cycle, x: parseFloat(m[2]) }));
+    const n = counts[0];
+    const cell = stops[0].x;
+    const typed = stops.slice(0, n);
+    expect(typed.map((s) => Math.round(s.x / cell))).toEqual(Array.from({ length: n }, (_, i) => i + 1));
+    const typeRate = (n - 1) / (typed[n - 1].t - typed[0].t);
+    expect(typeRate).toBeGreaterThanOrEqual(14);
+    expect(typeRate).toBeLessThanOrEqual(18.2);
+    const del = stops.slice(n, 2 * n);
+    expect(del.map((s) => Math.round(s.x / cell))).toEqual(Array.from({ length: n }, (_, i) => n - 1 - i));
+    const hold = del[0].t - typed[n - 1].t;
+    expect(hold).toBeGreaterThanOrEqual(2);
+    const delRate = (n - 1) / (del[n - 1].t - del[0].t);
+    expect(delRate).toBeGreaterThan(typeRate);
+    // Each line is visible only in its own slot: its on/off stops are in order and non-overlapping.
+    let prevEnd = 0;
+    vm.status.forEach((_, i) => {
+      const on = opacityStops(keyframeBody(style, "tk" + i)).filter((s) => s.op === 1);
+      const off = opacityStops(keyframeBody(style, "tk" + i)).filter((s) => s.op === 0 && s.pct > on[0].pct);
+      expect(on[0].pct).toBeGreaterThanOrEqual(prevEnd);
+      expect(off[0].pct).toBeGreaterThan(on[0].pct);
+      prevEnd = off[0].pct;
+    });
   });
-
+  it("blinks the block cursor at most 3 times per second (Req 12.6)", () => {
+    const style = styleOf(status.svg);
+    const cycle = parseFloat((/animation:blk\s+([\d.]+)s/.exec(style) as RegExpExecArray)[1]);
+    const on = opacityStops(keyframeBody(style, "blk")).filter((s, i, a) => s.op === 1 && (i === 0 || a[i - 1].op === 0)).map((s) => (s.pct / 100) * cycle);
+    expect(on.length).toBeGreaterThan(1);
+    for (let i = 1; i < on.length; i += 1) {
+      const gap = on[i] - on[i - 1];
+      if (gap < HOLD_S) expect(gap).toBeGreaterThanOrEqual(1 / 3 - 1e-3);
+    }
+    expect(BLINK_PERIOD_S).toBeGreaterThanOrEqual(1 / 3);
+  });
   it("keeps every flicker and blink at most 3 flashes per second (Req 12.6)", () => {
     const style = styleOf(hero.svg);
     const names = [...style.matchAll(/@keyframes\s+([\w-]+)/g)].map((m) => m[1]).filter((n) => /flk|blink|flicker/i.test(n));
@@ -92,8 +126,15 @@ describe("Animation timing (Req 2.5, 3.2, 3.3, 12.1, 12.3, 12.6)", () => {
     }
   });
 
-  it("shows only the first status line under reduced motion (Req 12.5)", () => {
+  it("shows the first status line fully typed with a steady cursor under reduced motion (Req 12.5)", () => {
     const style = styleOf(status.svg);
-    expect(style).toMatch(/prefers-reduced-motion[^}]*\}[\s\S]*\.tk0\{opacity:1!important\}/);
+    expect(style).toMatch(/prefers-reduced-motion[^}]*\{\*\{animation:none!important\}/);
+    expect(style).toMatch(/\.tk0\{opacity:1;/);
+    for (let i = 1; i < vm.status.length; i += 1) expect(style).toMatch(new RegExp("\\.tk" + i + "\\{opacity:0;"));
+    const n = [...vm.status[0]].length;
+    const base = parseFloat((/\.adv\{transform:translateX\(([\d.]+)px\)/.exec(style) as RegExpExecArray)[1]);
+    const cell = parseFloat((/@keyframes adv\{[\d.]+%\{transform:translateX\(([\d.]+)px\)/.exec(style) as RegExpExecArray)[1]);
+    expect(base).toBeCloseTo(n * cell, 1);
+    expect(style).not.toMatch(/\.blk\{[^}]*opacity:0/);
   });
 });

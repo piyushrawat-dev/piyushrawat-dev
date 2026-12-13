@@ -4,7 +4,7 @@
 // rounding helper that keeps coordinates stable across runs (Req 13.5).
 
 import type opentype from "opentype.js";
-import { toOutline } from "../text/outline";
+import { runWidth, toOutline } from "../text/outline";
 import type { AssetBuilder } from "./svg";
 
 /** Round to 2 decimals so repeated generation stays byte-identical. */
@@ -73,6 +73,9 @@ export function drawText(b: AssetBuilder, o: DrawTextOptions): number {
     fill: o.fill,
     fontPx: o.size,
     informational: o.informational,
+    box: o.vertical
+      ? { x: round(tx), y: round(o.y), w: o.size, h: round(out.height) }
+      : { x: round(tx), y: round(o.y - o.font.ascender * (o.size / o.font.unitsPerEm)), w: round(out.width), h: round(out.height) },
     transform: `translate(${round(tx)} ${round(o.y)})`,
     className: o.className,
   });
@@ -81,7 +84,7 @@ export function drawText(b: AssetBuilder, o: DrawTextOptions): number {
 
 /** Advance width of a single text run without drawing it (layout only). */
 export function textWidth(text: string, font: opentype.Font, size: number): number {
-  return font.getAdvanceWidth(text, size);
+  return runWidth(text, font, size);
 }
 
 /**
@@ -119,3 +122,4 @@ export function cardChrome(w: number, h: number, accent: string, dim: string): s
     `<path d="M${round(w - m - t)} ${round(h - m)} H${round(w - m)} V${round(h - m - t)}" fill="none" stroke="${accent}" stroke-width="2"/>`
   );
 }
+

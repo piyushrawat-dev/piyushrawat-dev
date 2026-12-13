@@ -8,7 +8,8 @@
     "roles": ["Tech Lead, AWS Student Builder Group", "Google Student Ambassador"],
     "education": "B.Tech CSE - 4th Year",
     "location": "Dehradun, Uttarakhand, India",
-    "timezone": "Asia/Kolkata"
+    "timezone": "Asia/Kolkata",
+    "portraitPath": "portrait.webp"
   },
   "links": {
     "email": "piyushcode.z1@gmail.com",

@@ -262,7 +262,7 @@ export function buildViewModel(
     index: s.index,
   }));
 
-  const portrait = resolvePortrait(config.portraitPath, projectRoot);
+  const portrait = resolvePortrait(config.identity.portraitPath ?? config.portraitPath, projectRoot);
   const about = {
     card: {
       displayName: identity.displayName,

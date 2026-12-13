@@ -12,6 +12,7 @@ import type { ViewModel } from "../model/index";
 import { AssetBuilder, PALETTE, animatedStyle, type RenderedAsset } from "./svg";
 import { drawText, makeRng, round } from "./draw";
 import { HERO_FILE, idOf } from "./filenames";
+import { branch, flowerFall } from "./sakura";
 
 const W = 840;
 const H = 300;
@@ -61,18 +62,6 @@ function buildings(seed: number, yBase: number, fill: string, winColor: string, 
   return out;
 }
 
-/** A cherry-blossom branch with a few blossoms in the top-left corner. */
-function cherryBranch(): string {
-  const petal = (cx: number, cy: number) =>
-    `<g transform="translate(${cx} ${cy})">` +
-    [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-6" rx="3.4" ry="6" fill="${PALETTE.pink}" transform="rotate(${a})"/>`).join("") +
-    `<circle cx="0" cy="0" r="1.8" fill="${PALETTE.paper}"/></g>`;
-  return (
-    `<path d="M-6 8 C60 26 110 18 168 54 M60 24 C72 10 96 8 110 2 M120 30 C132 18 150 20 166 16" fill="none" stroke="#5A3A32" stroke-width="3"/>` +
-    petal(44, 18) + petal(96, 8) + petal(150, 20) + petal(118, 2) + petal(70, 30)
-  );
-}
-
 export function renderHeroBanner(vm: ViewModel, fonts: FontSet): RenderedAsset {
   const b = new AssetBuilder({ id: idOf(HERO_FILE), filename: HERO_FILE, w: W, h: H, displayedWidth: W, animated: true, style: STYLE });
   b.background(PALETTE.ink);
@@ -117,18 +106,15 @@ export function renderHeroBanner(vm: ViewModel, fonts: FontSet): RenderedAsset {
   b.raw(rain);
 
   // Cherry-blossom branch (top-left).
-  b.raw(cherryBranch());
+  b.useSakura();
+  b.raw(branch({ x: 0, y: 0 }));
 
   // Falling sakura petals (seamless via opacity 0 at both ends).
   const petalBases = [
     [120, -10], [300, -40], [470, -20], [560, -60], [720, -30], [220, -70],
   ];
   petalBases.forEach(([px, py], i) => {
-    b.raw(
-      `<g transform="translate(${px} ${py})"><g class="pt pt${i}">` +
-        [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-5" rx="3" ry="5.5" fill="${PALETTE.pink}" transform="rotate(${a})"/>`).join("") +
-        `</g></g>`,
-    );
+    b.raw(flowerFall(px, py, `pt pt${i}`));
   });
 
   // Neon kanji signs (irregular flicker), fully inside the banner.
@@ -154,3 +140,4 @@ export function renderHeroBanner(vm: ViewModel, fonts: FontSet): RenderedAsset {
   drawText(b, { text: vm.identity.katakana, font: fonts["shippori-mincho"], size: 20, x: 818, y: 24, fill: PALETTE.pink, vertical: true, informational: false, field: "identity.katakana" });
   return b.build();
 }
+

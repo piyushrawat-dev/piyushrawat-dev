@@ -1,4 +1,5 @@
 import opentype from "opentype.js";
+import { runWidth } from "./outline";
 
 export interface Box {
   w: number;
@@ -10,9 +11,9 @@ export interface FitResult {
   overflowPx: number;
 }
 
-/** Measured advance width of a single line at the given size. */
+/** Measured width of a single line at the given size, identical to the drawn outline's width. */
 export function measureWidth(text: string, font: opentype.Font, size: number): number {
-  return font.getAdvanceWidth(text, size);
+  return runWidth(text, font, size);
 }
 
 /**

@@ -33,6 +33,24 @@ export class MissingGlyphError extends Error {
   }
 }
 
+/**
+ * Horizontal width of a run exactly as toOutline lays it out: the sum of each
+ * character's own glyph advance, with no kerning or ligature substitution. Wrapping
+ * and fit checks measure with this so they agree with the drawn outline to the
+ * sub-pixel (Req 5.4, 10.7). A character without a glyph contributes 0 here;
+ * toOutline reports it as a MissingGlyphError.
+ */
+export function runWidth(text: string, font: opentype.Font, size: number): number {
+  const scale = size / font.unitsPerEm;
+  let x = 0;
+  for (const ch of text) {
+    const gi = font.charToGlyphIndex(ch);
+    if (gi === 0) continue;
+    x += (font.glyphs.get(gi).advanceWidth ?? 0) * scale;
+  }
+  return x;
+}
+
 function codePointLabel(cp: number): string {
   return "U+" + cp.toString(16).toUpperCase().padStart(4, "0");
 }

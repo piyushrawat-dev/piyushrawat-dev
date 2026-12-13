@@ -8,6 +8,7 @@ import type { ViewModel } from "../model/index";
 import { AssetBuilder, PALETTE, animatedStyle, type RenderedAsset } from "./svg";
 import { drawText, makeRng, round } from "./draw";
 import { FOOTER_FILE, idOf } from "./filenames";
+import { branch, flowerFall } from "./sakura";
 
 const W = 840;
 const H = 200;
@@ -15,8 +16,7 @@ const H = 200;
 const STYLE = animatedStyle(
   `.pt{opacity:0}` +
     `.pt0{animation:ffall 7s linear 0s infinite}.pt1{animation:ffall 9s linear 1.8s infinite}` +
-    `.pt2{animation:ffall 6.5s linear 0.9s infinite}.pt3{animation:ffall 8.5s linear 2.6s infinite}` +
-    `.pt4{animation:ffall 10s linear 3.4s infinite}` +
+    `.pt2{animation:ffall 6.5s linear 0.9s infinite}` +
     `@keyframes ffall{0%{opacity:0;transform:translate(0,0) rotate(0deg)}14%{opacity:0.85}82%{opacity:0.85}100%{opacity:0;transform:translate(30px,180px) rotate(200deg)}}`,
 );
 
@@ -53,19 +53,20 @@ export function renderFooterBanner(vm: ViewModel, fonts: FontSet): RenderedAsset
   b.raw(skyline(411, "#0D0F18"));
   b.raw(skyline(412, "#050609"));
 
-  // Falling sakura petals.
-  const bases = [[120, -10], [330, -40], [500, -20], [650, -50], [760, -30]];
+  // A few gently falling sakura petals.
+  const bases = [[150, -10], [470, -30], [690, -50]];
+  b.useSakura();
   bases.forEach(([px, py], i) => {
-    b.raw(
-      `<g transform="translate(${px} ${py})"><g class="pt pt${i}">` +
-        [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-5" rx="3" ry="5.5" fill="${PALETTE.pink}" transform="rotate(${a})"/>`).join("") +
-        `</g></g>`,
-    );
+    b.raw(flowerFall(px, py, `pt pt${i}`));
   });
 
   // Closing message in Japanese and English.
   drawText(b, { text: vm.closing.japanese, font: fonts["shippori-mincho"], size: 26, x: W / 2, y: 58, fill: PALETTE.paper, anchor: "middle", field: "closing.japanese" });
   drawText(b, { text: vm.closing.english, font: fonts["montserrat-light"], size: 18, x: W / 2, y: 90, fill: PALETTE.cyan, anchor: "middle", field: "closing.english" });
 
+  // A small branch echoing the hero, mirrored into the top-right corner.
+  b.raw(branch({ x: W + 6, y: 4, flip: true, scale: 0.8, blossoms: 3 }));
   return b.build();
 }
+
+

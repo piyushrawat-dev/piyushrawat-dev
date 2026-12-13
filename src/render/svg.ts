@@ -3,6 +3,8 @@
 // and reduced-motion style builders, contrast/effective-size utilities, and the
 // RenderedAsset builder that records text nodes and backgrounds for validation.
 
+import { sakuraDefs } from "./sakura";
+
 /** Theme_Palette (Req glossary). */
 export const PALETTE = {
   ink: "#07070B",
@@ -93,8 +95,19 @@ export function effectivePx(fontPx: number, viewBoxWidth: number, displayedWidth
 
 // ----- RenderedAsset builder -----
 
+/** An axis-aligned rectangle in viewBox coordinates. */
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+
 export interface TextNode {
   content: string;
+  /** Layout box of the outline run, for decoration-overlap checks. */
+  box?: Box;
   effectivePx: number;
   fg: string;
   bg: string;
@@ -135,6 +148,7 @@ export interface TextInput {
   fill: string;
   fontPx: number;
   informational?: boolean;
+  box?: Box;
   /** Optional transform (e.g. a translate) applied to the outline path. */
   transform?: string;
   /** Optional class, wrapping the outline in a <g> so CSS can animate it. */
@@ -152,6 +166,7 @@ export class AssetBuilder {
   private images: { alt: string }[] = [];
   private bg = "transparent";
   private pillInfo: { fill: string; border: string } | undefined;
+  private sakuraDefsAdded = false;
 
   constructor(private readonly opts: AssetBuilderOptions) {}
 
@@ -184,10 +199,19 @@ export class AssetBuilder {
       fg: input.fill,
       bg: this.bg,
       informational: input.informational ?? true,
+      ...(input.box ? { box: input.box } : {}),
     });
     return this;
   }
 
+  /** Emit the shared sakura <defs> once (hero, footer and section headers only). */
+  useSakura(): this {
+    if (!this.sakuraDefsAdded) {
+      this.sakuraDefsAdded = true;
+      this.parts.push(sakuraDefs());
+    }
+    return this;
+  }
   /** Record that this asset is referenced by an <img> whose alt is given. */
   image(alt: string): this {
     this.images.push({ alt });
@@ -211,3 +235,5 @@ export class AssetBuilder {
     };
   }
 }
+
+

@@ -50,6 +50,8 @@ export const ProfileConfig = z.object({
     education: z.string().min(1),
     location: z.string().min(1),
     timezone: z.string().min(1).default("Asia/Kolkata"),
+    /** Portrait image path, the location documented in EDITING.md (Req 4.2). */
+    portraitPath: z.string().min(1).optional(),
   }),
   links: z.object({
     email: z.string().regex(EMAIL_RE),
