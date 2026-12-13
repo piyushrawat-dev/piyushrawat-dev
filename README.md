@@ -68,12 +68,12 @@ Lately I have been deep in TypeScript, React and Python, with a soft spot for AI
 </div>
 
 <div align="center">
-<img src="assets/stats.svg" alt="GitHub stats as of 2026-12-13. 430 commits this year, 23 pull requests, 4 stars, current streak 1, longest streak 8." width="49%"/>
-<img src="assets/languages.svg" alt="Top languages: TypeScript 91.2%, CSS 5.3%, HTML 2.1%, JavaScript 1.1%, PLpgSQL 0.3%." width="49%"/>
+<img src="assets/stats.svg" alt="GitHub stats as of 2026-12-13. 431 commits this year, 23 pull requests, 4 stars, current streak 1, longest streak 8." width="49%"/>
+<img src="assets/languages.svg" alt="Top languages: TypeScript 91.2%, CSS 5.3%, HTML 2.1%, JavaScript 1.0%, PLpgSQL 0.4%." width="49%"/>
 </div>
 
 <div align="center">
-<img src="assets/skyline.svg" alt="Commit skyline of the last 52 weeks as of 2026-12-13. Most recent week: 17 contributions." width="100%"/>
+<img src="assets/skyline.svg" alt="Commit skyline of the last 52 weeks as of 2026-12-13. Most recent week: 18 contributions." width="100%"/>
 </div>
 
 <div align="center">
