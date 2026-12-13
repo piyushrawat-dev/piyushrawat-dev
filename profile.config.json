@@ -1,0 +1,82 @@
+{
+  "identity": {
+    "displayName": "Piyush Rawat",
+    "firstName": "Piyush",
+    "surname": "Rawat",
+    "katakana": "ピユシュ・ラワット",
+    "tagline": "Code by day, neon by night",
+    "roles": ["Tech Lead, AWS Student Builder Group", "Google Student Ambassador"],
+    "education": "B.Tech CSE - 4th Year",
+    "location": "Dehradun, Uttarakhand, India",
+    "timezone": "Asia/Kolkata"
+  },
+  "links": {
+    "email": "piyushcode.z1@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/rawatpiyush/"
+  },
+  "status": [
+    "Leading the AWS Student Builder Group",
+    "Building Chanakya AI",
+    "Shipping EcoTrack AI",
+    "Exploring Amazon Bedrock and GenAI",
+    "Open to internships and collaborations"
+  ],
+  "about": [
+    "I am Piyush Rawat, a final-year B.Tech Computer Science student in Dehradun who likes turning rough ideas into polished, shippable tools.",
+    "As Tech Lead of the AWS Student Builder Group at Tulas University and a Google Student Ambassador, I spend my time building with the cloud, mentoring peers, and running hands-on sessions.",
+    "Lately I have been deep in TypeScript, React and Python, with a soft spot for AI products and a clean developer experience."
+  ],
+  "projects": [
+    {
+      "title": "Chanakya AI",
+      "subtitle": "賢者",
+      "description": "An AI study companion that answers questions and helps students plan their revision.",
+      "tech": ["TypeScript", "React", "Supabase"],
+      "repoUrl": "https://github.com/piyushrawat-dev/Chanakya_ai",
+      "liveUrl": "https://chanakya-ai-101.netlify.app/"
+    },
+    {
+      "title": "AWS SBG Website",
+      "subtitle": "集団",
+      "description": "The official website for the AWS Student Builder Group at Tulas University, with events and resources.",
+      "tech": ["Next.js", "Tailwind CSS", "AWS"],
+      "repoUrl": "https://github.com/piyushrawat-dev/AWS-Website",
+      "liveUrl": "https://awstulas.org"
+    },
+    {
+      "title": "Sportify",
+      "subtitle": "競技",
+      "description": "A sports companion that tracks matches, scores and player stats in one tidy place.",
+      "tech": ["React", "Node.js", "MongoDB"],
+      "repoUrl": "https://github.com/piyushrawat-dev/Sportify",
+      "liveUrl": "https://sportify-site.vercel.app"
+    },
+    {
+      "title": "EcoTrack AI",
+      "subtitle": "環境",
+      "description": "An AI helper that estimates the carbon footprint of everyday activities and suggests greener swaps.",
+      "tech": ["Python", "FastAPI", "AWS"],
+      "repoUrl": "https://github.com/piyushrawat-dev/EcoTrack-AI",
+      "liveUrl": "https://ecotrack-ai.amplify.app/"
+    }
+  ],
+  "arsenal": [
+    { "category": "Languages", "items": ["TypeScript", "JavaScript", "Python"] },
+    { "category": "Frameworks & Libraries", "items": ["React", "Next.js", "Node.js", "FastAPI", "Tailwind CSS", "Vite"] },
+    { "category": "Data & Backend", "items": ["Supabase", "PostgreSQL", "MongoDB"] },
+    { "category": "Cloud & Tools", "items": ["AWS", "Git"] }
+  ],
+  "honors": {
+    "achievements": [],
+    "certifications": [],
+    "comingSoonText": "COMING SOON · 近日公開"
+  },
+  "sectionOrder": ["about", "works", "arsenal", "honors", "battle-log"],
+  "closing": {
+    "japanese": "見てくれてありがとう",
+    "english": "Thanks for visiting. See you in the next commit."
+  },
+  "options": {
+    "visitorCounter": true
+  }
+}

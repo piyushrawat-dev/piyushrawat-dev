@@ -1,0 +1,37 @@
+{
+  "note": "Theme_Fonts pinned by version and SHA-256. All SIL Open Font License 1.1. Do not edit by hand; replacing a font means updating its version and sha256 here.",
+  "fonts": {
+    "montserrat-black": {
+      "file": "fonts/Montserrat-Black.ttf",
+      "family": "Montserrat",
+      "weight": 900,
+      "license": "OFL-1.1",
+      "version": "Version 9.000",
+      "sha256": "ea67b37f8776eebea135cd1fe9adeaf6f9427683e8dc11ab8398b6be5f102c60"
+    },
+    "montserrat-light": {
+      "file": "fonts/Montserrat-Light.ttf",
+      "family": "Montserrat",
+      "weight": 300,
+      "license": "OFL-1.1",
+      "version": "Version 9.000",
+      "sha256": "853de0dd715d6681f7038cf6cd53c1695b614657cbc57c8f542fe08d5b84e006"
+    },
+    "shippori-mincho": {
+      "file": "fonts/ShipporiMincho-Regular.ttf",
+      "family": "Shippori Mincho",
+      "weight": 400,
+      "license": "OFL-1.1",
+      "version": "Version 3.110",
+      "sha256": "769b5269f0f9bc6534b352c0e6bd856a566e03ff788f107191c2d835863570b2"
+    },
+    "jetbrains-mono": {
+      "file": "fonts/JetBrainsMono-Regular.ttf",
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "license": "OFL-1.1",
+      "version": "Version 2.305",
+      "sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+    }
+  }
+}
