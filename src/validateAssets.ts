@@ -234,10 +234,24 @@ export function assertSize(a: RenderedAsset): void {
   }
 }
 
+/** True for the project Code/Live button assets, the only non-header assets allowed a transparent canvas. */
+export function isProjectButtonAsset(a: RenderedAsset): boolean {
+  return /^project-\d+-(code|live)\.svg$/.test(a.filename);
+}
 /** Property 20: informational text is legible; non-header assets are opaque. */
 export function assertLegible(a: RenderedAsset): void {
   if (!a.isSectionHeader && a.background === "transparent") {
-    throw new AssetError(a.id, "opaque background (Req 11.2)", "no opaque background");
+    // Only Project_Link_Buttons may be transparent, and only when text sits on the
+    // button's own pill whose fill or border stays visible on both GitHub themes.
+    if (!isProjectButtonAsset(a) || !a.pill) {
+      throw new AssetError(a.id, "opaque background (Req 11.2)", "no opaque background");
+    }
+    for (const theme of [LIGHT_BACKGROUND, DARK_BACKGROUND]) {
+      const seen = Math.max(contrastRatio(a.pill.fill, theme), contrastRatio(a.pill.border, theme));
+      if (seen < 3 - EPS) {
+        throw new AssetError(a.id, "pill visibility (Req 11.2)", `pill is ${seen.toFixed(2)}:1 against ${theme}`);
+      }
+    }
   }
   for (const t of a.texts) {
     if (!t.informational) continue;

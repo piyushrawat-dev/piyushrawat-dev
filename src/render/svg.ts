@@ -113,6 +113,8 @@ export interface RenderedAsset {
   bytes: number;
   /** Recorded background colour ("transparent" when none was painted). */
   background: string;
+  /** Own fill and border of a transparent-background Project_Link_Button pill (Req 11.2 exemption). */
+  pill?: { fill: string; border: string };
 }
 
 export interface AssetBuilderOptions {
@@ -149,6 +151,7 @@ export class AssetBuilder {
   private texts: TextNode[] = [];
   private images: { alt: string }[] = [];
   private bg = "transparent";
+  private pillInfo: { fill: string; border: string } | undefined;
 
   constructor(private readonly opts: AssetBuilderOptions) {}
 
@@ -159,6 +162,12 @@ export class AssetBuilder {
     return this;
   }
 
+  /** Declare the pill that carries this asset's text on an otherwise transparent canvas; text is judged against its fill. */
+  pill(fill: string, border: string): this {
+    this.pillInfo = { fill, border };
+    this.bg = fill;
+    return this;
+  }
   /** Append raw SVG markup (shapes, groups). */
   raw(svg: string): this {
     this.parts.push(svg);
@@ -197,7 +206,8 @@ export class AssetBuilder {
       texts: this.texts,
       images: this.images,
       bytes: Buffer.byteLength(svg, "utf8"),
-      background: this.bg,
+      background: this.pillInfo ? "transparent" : this.bg,
+      ...(this.pillInfo ? { pill: this.pillInfo } : {}),
     };
   }
 }

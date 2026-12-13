@@ -9,6 +9,7 @@ import type { ViewModel, HonorItemVM } from "./model/index";
 import { escapeHtmlAttr, escapeHtmlText, escapeMarkdown } from "./escape";
 import { SECTION_TITLES } from "./render/sectionHeader";
 import { linkButtonSpecs } from "./render/linkButton";
+import { projectButtonAlt, projectButtonWidthPct } from "./render/projectButtons";
 import {
   HERO_FILE,
   STATUS_FILE,
@@ -21,6 +22,7 @@ import {
   FOOTER_FILE,
   sectionFile,
   projectFile,
+  projectButtonFile,
 } from "./render/filenames";
 
 /** HTML comment at the top of the README (Req 1.8). */
@@ -79,12 +81,14 @@ function aboutBlock(vm: ViewModel): string {
   return `${center(img(ABOUT_FILE, alt, 'width="100%"'))}\n\n${prose}`;
 }
 
-function projectLinks(p: ViewModel["projects"][number]): string {
-  const parts = [link(p.repoUrl, "Code")];
-  if (p.liveUrl) parts.push(link(p.liveUrl, "Live"));
-  return parts.join(" · ");
+/** Code (+ Live) buttons for one card, adjacent so together they span the card's 49%. */
+function projectButtons(p: ViewModel["projects"][number]): string {
+  const one = (url: string, kind: "code" | "live") =>
+    link(url, img(projectButtonFile(p.index, kind), projectButtonAlt(p, kind), `width="${projectButtonWidthPct(p, kind)}%"`));
+  const parts = [one(p.repoUrl, "code")];
+  if (p.liveUrl) parts.push(one(p.liveUrl, "live"));
+  return parts.join("");
 }
-
 function projectAlt(p: ViewModel["projects"][number]): string {
   return `${p.title} — ${p.subtitle}. ${p.description} Built with ${p.tech.join(", ")}.`;
 }
@@ -99,13 +103,13 @@ function worksBlock(vm: ViewModel): string {
       const row =
         `${link(a.repoUrl, img(projectFile(a.index), projectAlt(a), 'width="49%"'))}\n` +
         `${link(b.repoUrl, img(projectFile(b.index), projectAlt(b), 'width="49%"'))}\n` +
-        `<br/>\n${projectLinks(a)}&nbsp;&nbsp;&nbsp;&nbsp;${projectLinks(b)}`;
+        `<br/>\n${projectButtons(a)}\n${projectButtons(b)}`;
       blocks.push(center(row));
     } else {
       // Odd final card, centred in its own row (Req 5.6).
       const row =
         `${link(a.repoUrl, img(projectFile(a.index), projectAlt(a), 'width="49%"'))}\n` +
-        `<br/>\n${projectLinks(a)}`;
+        `<br/>\n${projectButtons(a)}`;
       blocks.push(center(row));
     }
   }
@@ -191,3 +195,4 @@ export function composeReadme(vm: ViewModel): string {
   parts.push(footerBlock(vm));
   return parts.join("\n\n") + "\n";
 }
+

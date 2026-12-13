@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-<img src="assets/status.svg" alt="Status ticker. Leading the AWS Student Builder Group  ·  Building Chanakya AI  ·  Shipping EcoTrack AI  ·  Exploring Amazon Bedrock and GenAI  ·  Open to internships and collaborations" width="100%"/>
+<img src="assets/status.svg" alt="Status ticker. &gt; whoami: full-stack dev + cloud builder  ·  &gt; role: Tech Lead @ AWS SBG Tulas  ·  &gt; building: Chanakya AI, the AI exam grader  ·  &gt; shipping: EcoTrack AI, carbon decoded  ·  &gt; exploring: GenAI on Amazon Bedrock  ·  &gt; sudo hire piyush  # open to internships" width="100%"/>
 </div>
 
 <div align="center">
@@ -35,14 +35,16 @@ Lately I have been deep in TypeScript, React and Python, with a soft spot for AI
 <a href="https://github.com/piyushrawat-dev/Chanakya_ai"><img src="assets/project-1.svg" alt="Chanakya AI — 賢者. An AI study companion that answers questions and helps students plan their revision. Built with TypeScript, React, Supabase." width="49%"/></a>
 <a href="https://github.com/piyushrawat-dev/AWS-Website"><img src="assets/project-2.svg" alt="AWS SBG Website — 集団. The official website for the AWS Student Builder Group at Tulas University, with events and resources. Built with Next.js, Tailwind CSS, AWS." width="49%"/></a>
 <br/>
-<a href="https://github.com/piyushrawat-dev/Chanakya_ai">Code</a> · <a href="https://chanakya-ai-101.netlify.app/">Live</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/piyushrawat-dev/AWS-Website">Code</a> · <a href="https://awstulas.org">Live</a>
+<a href="https://github.com/piyushrawat-dev/Chanakya_ai"><img src="assets/project-1-code.svg" alt="Code for Chanakya AI" width="24.5%"/></a><a href="https://chanakya-ai-101.netlify.app/"><img src="assets/project-1-live.svg" alt="Live demo of Chanakya AI" width="24.5%"/></a>
+<a href="https://github.com/piyushrawat-dev/AWS-Website"><img src="assets/project-2-code.svg" alt="Code for AWS SBG Website" width="24.5%"/></a><a href="https://awstulas.org"><img src="assets/project-2-live.svg" alt="Live demo of AWS SBG Website" width="24.5%"/></a>
 </div>
 
 <div align="center">
 <a href="https://github.com/piyushrawat-dev/Sportify"><img src="assets/project-3.svg" alt="Sportify — 競技. A sports companion that tracks matches, scores and player stats in one tidy place. Built with React, Node.js, MongoDB." width="49%"/></a>
 <a href="https://github.com/piyushrawat-dev/EcoTrack-AI"><img src="assets/project-4.svg" alt="EcoTrack AI — 環境. An AI helper that estimates the carbon footprint of everyday activities and suggests greener swaps. Built with Python, FastAPI, AWS." width="49%"/></a>
 <br/>
-<a href="https://github.com/piyushrawat-dev/Sportify">Code</a> · <a href="https://sportify-site.vercel.app">Live</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://github.com/piyushrawat-dev/EcoTrack-AI">Code</a> · <a href="https://ecotrack-ai.amplify.app/">Live</a>
+<a href="https://github.com/piyushrawat-dev/Sportify"><img src="assets/project-3-code.svg" alt="Code for Sportify" width="24.5%"/></a><a href="https://sportify-site.vercel.app"><img src="assets/project-3-live.svg" alt="Live demo of Sportify" width="24.5%"/></a>
+<a href="https://github.com/piyushrawat-dev/EcoTrack-AI"><img src="assets/project-4-code.svg" alt="Code for EcoTrack AI" width="24.5%"/></a><a href="https://ecotrack-ai.amplify.app/"><img src="assets/project-4-live.svg" alt="Live demo of EcoTrack AI" width="24.5%"/></a>
 </div>
 
 <div align="center">

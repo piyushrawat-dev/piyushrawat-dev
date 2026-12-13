@@ -5,13 +5,13 @@ import { assertLegible } from "../src/validateAssets";
 import { contrastRatio, LIGHT_BACKGROUND, DARK_BACKGROUND, MIN_INFO_PX } from "../src/render/svg";
 
 describe("Property 20: informational text is legible against its background", () => {
-  it("meets the minimum effective size and contrast thresholds, with opaque non-header assets", () => {
+  it("meets the minimum effective size and contrast thresholds, with opaque non-header assets (project buttons excepted)", () => {
     fc.assert(
       fc.property(drawableConfigArb, fc.boolean(), (cfg, sample) => {
         for (const asset of assetsFrom(cfg, sample)) {
           expect(() => assertLegible(asset)).not.toThrow();
 
-          if (!asset.isSectionHeader) expect(asset.background).not.toBe("transparent");
+          if (!asset.isSectionHeader && !/^project-\d+-(code|live)\.svg$/.test(asset.filename)) expect(asset.background).not.toBe("transparent");
 
           for (const t of asset.texts) {
             if (!t.informational) continue;

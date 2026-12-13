@@ -11,6 +11,7 @@ import { renderLinkButtons } from "./linkButton";
 import { renderSectionHeader } from "./sectionHeader";
 import { renderAboutCard, type AboutRenderOptions } from "./aboutCard";
 import { renderProjectCard } from "./projectCard";
+import { renderProjectButtons } from "./projectButtons";
 import { renderArsenalCard } from "./arsenalCard";
 import { renderHonorsCard } from "./honorsCard";
 import { renderStatsCard } from "./statsCard";
@@ -34,7 +35,10 @@ export function renderAllAssets(vm: ViewModel, fonts: FontSet, opts: RenderAllOp
         assets.push(renderAboutCard(vm, fonts, opts));
         break;
       case "works":
-        for (const project of vm.projects) assets.push(renderProjectCard(project, fonts));
+        for (const project of vm.projects) {
+          assets.push(renderProjectCard(project, fonts));
+          assets.push(...renderProjectButtons(project, fonts));
+        }
         break;
       case "arsenal":
         assets.push(renderArsenalCard(vm.arsenal, fonts));
@@ -53,3 +57,4 @@ export function renderAllAssets(vm: ViewModel, fonts: FontSet, opts: RenderAllOp
   assets.push(renderFooterBanner(vm, fonts));
   return assets;
 }
+

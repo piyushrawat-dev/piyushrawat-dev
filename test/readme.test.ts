@@ -61,16 +61,31 @@ describe("README composition (Req 1.2, 1.3, 1.4, 1.8, 5.5, 5.6, 5.8, 5.9, 7.5)",
     expect(blocks[1]).not.toContain("assets/project-1.svg");
   });
 
-  it("links each card to its repo and shows repo and live text links (Req 5.7, 5.8, 5.9)", () => {
+  it("links each card to its repo and shows themed Code/Live buttons under it (Req 5.7, 5.8, 5.9)", () => {
     const html = composeReadme(vm({ projects: threeProjects }));
     expect(html).toContain('<a href="https://github.com/piyushrawat-dev/chanakya-ai"><img src="assets/project-1.svg"');
-    expect(html).toContain('<a href="https://github.com/piyushrawat-dev/chanakya-ai">Code</a>');
-    expect(html).toContain('<a href="https://chanakya.example.com">Live</a>');
-    // EcoTrack has no live URL, so no Live link should accompany project-3.
+    expect(html).toContain(
+      '<a href="https://github.com/piyushrawat-dev/chanakya-ai"><img src="assets/project-1-code.svg" alt="Code for Chanakya AI" width="24.5%"/></a>' +
+        '<a href="https://chanakya.example.com"><img src="assets/project-1-live.svg" alt="Live demo of Chanakya AI" width="24.5%"/></a>',
+    );
+    expect(html).not.toContain(">Code</a>");
+    expect(html).not.toContain(">Live</a>");
+    // Sportify has no live URL: Code spans the card (49%) and there is no Live asset.
+    expect(html).toContain('<a href="https://github.com/piyushrawat-dev/sportify"><img src="assets/project-2-code.svg" alt="Code for Sportify" width="49%"/></a>');
+    expect(html).not.toContain("project-2-live.svg");
     const ecoRow = centerBlocks(html).find((b) => b.includes("assets/project-3.svg")) as string;
-    expect(ecoRow).not.toContain(">Live</a>");
+    expect(ecoRow).not.toContain("-live.svg");
+    // Odd final card: its buttons share the centred row under it.
+    expect(ecoRow).toContain("assets/project-3-code.svg");
+    expect(ecoRow.indexOf("project-3.svg")).toBeLessThan(ecoRow.indexOf("<br/>"));
+    expect(ecoRow.indexOf("<br/>")).toBeLessThan(ecoRow.indexOf("project-3-code.svg"));
   });
-
+  it("orders the buttons card 1 Code, Live then card 2 Code, Live below the cards", () => {
+    const row = centerBlocks(composeReadme(vm({ projects: [threeProjects[0], { ...threeProjects[1], liveUrl: "https://sportify.example.com" }] }))).find((b) => b.includes("assets/project-1.svg")) as string;
+    const order = ["project-1.svg", "project-2.svg", "<br/>", "project-1-code.svg", "project-1-live.svg", "project-2-code.svg", "project-2-live.svg"].map((s) => row.indexOf(s));
+    expect(order.every((v) => v >= 0)).toBe(true);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
   it("places Stats and Language side by side then the full-width skyline (Req 7.5)", () => {
     const blocks = centerBlocks(composeReadme(vm({})));
     const statsBlock = blocks.find((b) => b.includes("assets/stats.svg")) as string;
@@ -101,3 +116,5 @@ describe("README composition (Req 1.2, 1.3, 1.4, 1.8, 5.5, 5.6, 5.8, 5.9, 7.5)",
     expect(composeReadme(withPortfolio)).toContain("assets/link-portfolio.svg");
   });
 });
+
+

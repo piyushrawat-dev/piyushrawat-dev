@@ -35,3 +35,9 @@ export function projectFile(index0: number): string {
 export function idOf(file: string): string {
   return file.replace(/\.svg$/, "");
 }
+
+export type ProjectButtonKind = "code" | "live";
+/** `assets/` filename for a Project_Link_Button under the n-th Project_Card (0-based index). */
+export function projectButtonFile(index0: number, kind: ProjectButtonKind): string {
+  return `project-${index0 + 1}-${kind}.svg`;
+}
