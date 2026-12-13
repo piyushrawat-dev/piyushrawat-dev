@@ -5,7 +5,7 @@
 </div>
 
 <div align="center">
-<img src="assets/status.svg" alt="Status ticker. &gt; whoami: full-stack dev + cloud builder  ·  &gt; role: Tech Lead @ AWS SBG Tulas  ·  &gt; building: Chanakya AI, the AI exam grader  ·  &gt; shipping: EcoTrack AI, carbon decoded  ·  &gt; exploring: GenAI on Amazon Bedrock  ·  &gt; sudo hire piyush  # open to internships" width="100%"/>
+<img src="assets/status.svg" alt="Status ticker. Code is my katana  ·  Build quietly, ship loudly  ·  Neon nights, clean commits  ·  Say hi, I like new ideas" width="100%"/>
 </div>
 
 <div align="center">
