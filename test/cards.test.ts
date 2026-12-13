@@ -4,6 +4,7 @@ import { parseConfig } from "../src/config/load";
 import { sampleStats } from "../src/sample/sampleStats";
 import { fonts, validConfigInput } from "./fixtures";
 import { monogram } from "../src/render/icons";
+import { renderAboutCard } from "../src/render/aboutCard";
 import { renderArsenalCard } from "../src/render/arsenalCard";
 import { renderHonorsCard } from "../src/render/honorsCard";
 import { renderStatsCard } from "../src/render/statsCard";
@@ -110,5 +111,18 @@ describe("Skyline card (Req 7.11)", () => {
     // The latest week sits at the far right (x = 30 + 51*15 = 795).
     expect(v.skyline[v.skyline.length - 1].isLatest).toBe(true);
     expect(a.svg).toMatch(new RegExp(`x="795"[^>]*fill="${PALETTE.red}"`));
+  });
+});
+
+describe("About card name block (Req 4.1)", () => {
+  it("draws the eyebrow, the two-tone display name and keeps the 264px height", () => {
+    const a = renderAboutCard(vm({}), F);
+    const byContent = (s: string) => a.texts.find((t) => t.content === s);
+    const first = vm({}).identity.firstName;
+    const sur = vm({}).identity.surname;
+    expect(byContent("DEVELOPER")?.fg).toBe(PALETTE.red);
+    expect(byContent(first)?.fg).toBe(PALETTE.paper);
+    expect(byContent(sur)?.fg).toBe(PALETTE.pink);
+    expect(a.viewBox.h).toBe(264);
   });
 });

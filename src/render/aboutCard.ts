@@ -40,9 +40,10 @@ export interface AboutRenderOptions {
 export function renderAboutCard(vm: ViewModel, fonts: FontSet, opts: AboutRenderOptions = {}): RenderedAsset {
   const { card } = vm.about;
   // One role per line, so the card height follows the number of roles.
-  const rolesBottom = 128 + (card.roles.length - 1) * ROLE_PITCH;
-  const eduY = rolesBottom + 36;
-  const locY = eduY + 36;
+  const rolesTop = 142;
+  const rolesBottom = rolesTop + (card.roles.length - 1) * ROLE_PITCH;
+  const eduY = rolesBottom + 28;
+  const locY = eduY + 28;
   const H = Math.max(MIN_H, locY + 44);
   const CY = H / 2;
   const b = new AssetBuilder({ id: idOf(ABOUT_FILE), filename: ABOUT_FILE, w: W, h: H, displayedWidth: W });
@@ -62,25 +63,28 @@ export function renderAboutCard(vm: ViewModel, fonts: FontSet, opts: AboutRender
     b.raw(placeholderPortrait(CY));
   }
 
-  // Display name: heavy first name, light surname.
+  // Display name: the hero's Zen Dots face, paper-white first name and pink surname,
+  // with a small red mono eyebrow above and a short katana stroke below.
   const nameX = TEXT_X;
-  const nameSize = 44;
-  const firstW = drawText(b, { text: vm.identity.firstName, font: fonts["montserrat-black"], size: nameSize, x: nameX, y: 92, fill: PALETTE.paper, field: "identity.firstName", maxWidth: TEXT_MAX_W });
-  drawText(b, { text: vm.identity.surname, font: fonts["montserrat-light"], size: nameSize, x: nameX + firstW + 14, y: 92, fill: PALETTE.paper, field: "identity.surname", maxWidth: TEXT_MAX_W - firstW - 14 });
-
+  const nameSize = 34;
+  const nameY = 100;
+  drawText(b, { text: "DEVELOPER", font: fonts["jetbrains-mono"], size: 12, x: nameX, y: 62, fill: PALETTE.red, field: "about.eyebrow", maxWidth: TEXT_MAX_W });
+  const firstW = drawText(b, { text: vm.identity.firstName, font: fonts["hero-display"], size: nameSize, x: nameX, y: nameY, fill: PALETTE.paper, field: "identity.firstName", maxWidth: TEXT_MAX_W });
+  drawText(b, { text: vm.identity.surname, font: fonts["hero-display"], size: nameSize, x: nameX + firstW + 14, y: nameY, fill: PALETTE.pink, field: "identity.surname", maxWidth: TEXT_MAX_W - firstW - 14 });
+  b.raw(`<path d="M${nameX + 3} 114 H${nameX + 59}" fill="none" stroke="${PALETTE.pink}" stroke-width="6" stroke-linecap="round" opacity="0.28"/>`);
+  b.raw(`<path d="M${nameX + 3} 114 H${nameX + 59}" fill="none" stroke="${PALETTE.paper}" stroke-width="2" stroke-linecap="round"/>`);
   // Roles, education and location.
   card.roles.forEach((role, i) => {
-    drawText(b, { text: role, font: fonts["jetbrains-mono"], size: 15, x: nameX, y: 128 + i * ROLE_PITCH, fill: PALETTE.cyan, field: `identity.roles[${i}]`, maxWidth: TEXT_MAX_W });
+    drawText(b, { text: role, font: fonts["jetbrains-mono"], size: 15, x: nameX, y: rolesTop + i * ROLE_PITCH, fill: PALETTE.cyan, field: `identity.roles[${i}]`, maxWidth: TEXT_MAX_W });
   });
   drawText(b, { text: card.education, font: fonts["montserrat-light"], size: 17, x: nameX, y: eduY, fill: PALETTE.paper, field: "identity.education", maxWidth: TEXT_MAX_W });
 
-  // Location with a small pin marker.
+  // Location with a classic teardrop map pin (Material "place" glyph, 24-unit box) scaled to 18px tall.
+  const PIN_SCALE = 0.9;
   b.raw(
-    `<path d="M${nameX + 6} ${locY - 10} a7 7 0 1 1 -0.1 0 Z" fill="none" stroke="${PALETTE.dim}" stroke-width="2"/>` +
-      `<circle cx="${nameX + 6}" cy="${locY - 6}" r="7" fill="none" stroke="${PALETTE.dim}" stroke-width="2"/>` +
-      `<path d="M${nameX + 6} ${locY + 1} l5 8 l-10 0 Z" fill="${PALETTE.dim}"/>`,
+    `<path transform="translate(${nameX - 5 * PIN_SCALE} ${locY - 6 - 12 * PIN_SCALE}) scale(${PIN_SCALE})" fill="${PALETTE.red}" fill-rule="evenodd" ` +
+      `d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>`,
   );
-  drawText(b, { text: card.location, font: fonts["montserrat-light"], size: 16, x: nameX + 24, y: locY, fill: PALETTE.dim, field: "identity.location", maxWidth: TEXT_MAX_W - 24 });
-
+  drawText(b, { text: card.location, font: fonts["montserrat-light"], size: 16, x: nameX + 22, y: locY, fill: PALETTE.dim, field: "identity.location", maxWidth: TEXT_MAX_W - 22 });
   return b.build();
 }

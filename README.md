@@ -18,10 +18,10 @@
 </div>
 
 <div align="center">
-<img src="assets/about.svg" alt="About Piyush Rawat. Tech Lead, AWS Student Builder Group, Google Student Ambassador. B.Tech CSE - 4th Year. Dehradun, Uttarakhand, India." width="100%"/>
+<img src="assets/about.svg" alt="About Piyush Rawat. Tech Lead, AWS Student Builder Group, Google Student Ambassador. B.Tech CSE. Dehradun, Uttarakhand, India." width="100%"/>
 </div>
 
-I am Piyush Rawat, a final\-year B\.Tech Computer Science student in Dehradun who likes turning rough ideas into polished, shippable tools\.
+I am Piyush Rawat, a B\.Tech Computer Science student in Dehradun who likes turning rough ideas into polished, shippable tools\.
 
 As Tech Lead of the AWS Student Builder Group at Tulas University and a Google Student Ambassador, I spend my time building with the cloud, mentoring peers, and running hands\-on sessions\.
 
