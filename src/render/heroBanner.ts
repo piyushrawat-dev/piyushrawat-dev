@@ -1,12 +1,12 @@
-// Hero_Banner: the cinematic Neo-Tokyo title scene. Shows the display name (heavy
-// first name, light surname), the vertical katakana, the tagline, and the themed
-// scene (red sun with cut lines, radio tower, two-layer skyline with lit windows,
-// two neon kanji signs, a cherry-blossom branch, a katana slash and a red seal).
-// Every animation uses only transform / opacity / stroke-dashoffset, loops rain
-// and petals seamlessly, flickers and blinks at <=3 flashes/sec, draws the slash
-// in 1.2s then holds, and freezes to a slash-drawn static frame under reduced
-// motion (Req 2.1-2.9, 12.1, 12.2, 12.3, 12.4, 12.6).
-
+// Hero_Banner: the cinematic Neo-Tokyo title scene. Shows the display name (one
+// display face, first name in paper white and surname in neon pink), a katana-stroke
+// underline that cuts under the name, the vertical katakana, the tagline, and the
+// themed scene (red sun with cut lines, radio tower, two-layer skyline with lit
+// windows, two neon kanji signs, a cherry-blossom branch and a red seal at the end
+// of the stroke). Every animation uses only transform / opacity / stroke-dashoffset,
+// loops rain and petals seamlessly, flickers and blinks at <=3 flashes/sec, draws
+// the stroke in 1.2s then holds, and freezes to a stroke-drawn static frame under
+// reduced motion (Req 2.1-2.9, 12.1, 12.2, 12.3, 12.4, 12.6).\nimport type { FontSet } from "../text/fonts";
 import type { FontSet } from "../text/fonts";
 import type { ViewModel } from "../model/index";
 import { AssetBuilder, PALETTE, animatedStyle, type RenderedAsset } from "./svg";
@@ -17,8 +17,8 @@ const W = 840;
 const H = 300;
 
 const STYLE = animatedStyle(
-  `.slash{stroke-dasharray:1400;stroke-dashoffset:0;animation:slash 1.2s ease-out forwards}` +
-    `@keyframes slash{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}` +
+  `.stroke{stroke-dasharray:100;stroke-dashoffset:0;animation:stroke 1.2s ease-out forwards}` +
+    `@keyframes stroke{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}` +
     `.rain{animation:rain 0.6s linear infinite}` +
     `@keyframes rain{from{transform:translateY(-24px)}to{transform:translateY(0)}}` +
     `.pt{opacity:0}` +
@@ -119,10 +119,6 @@ export function renderHeroBanner(vm: ViewModel, fonts: FontSet): RenderedAsset {
   // Cherry-blossom branch (top-left).
   b.raw(cherryBranch());
 
-  // Katana slash drawn left-to-right.
-  b.raw(`<path class="slash" d="M130 252 L760 82" fill="none" stroke="${PALETTE.paper}" stroke-width="4" stroke-linecap="round"/>`);
-  b.raw(`<path class="slash" d="M130 252 L760 82" fill="none" stroke="${PALETTE.red}" stroke-width="1.5" stroke-linecap="round"/>`);
-
   // Falling sakura petals (seamless via opacity 0 at both ends).
   const petalBases = [
     [120, -10], [300, -40], [470, -20], [560, -60], [720, -30], [220, -70],
@@ -135,24 +131,26 @@ export function renderHeroBanner(vm: ViewModel, fonts: FontSet): RenderedAsset {
     );
   });
 
-  // Two neon kanji signs (irregular flicker).
-  b.raw(`<rect x="486" y="12" width="40" height="86" rx="4" fill="#0B0D16" stroke="${PALETTE.pink}" stroke-width="1.5"/>`);
-  drawText(b, { text: "浪人", font: fonts["shippori-mincho"], size: 34, x: 506, y: 24, fill: PALETTE.pink, vertical: true, informational: false, className: "flk1" });
-  b.raw(`<rect x="770" y="190" width="40" height="60" rx="4" fill="#0B0D16" stroke="${PALETTE.cyan}" stroke-width="1.5"/>`);
-  drawText(b, { text: "夜", font: fonts["shippori-mincho"], size: 32, x: 790, y: 207, fill: PALETTE.cyan, vertical: true, informational: false, className: "flk2" });
-
-  // Display name: heavy first name, light surname, with the tagline beneath.
+  // Neon kanji signs (irregular flicker), fully inside the banner.
+  b.raw(`<rect x="532" y="22" width="40" height="84" rx="4" fill="#0B0D16" stroke="${PALETTE.pink}" stroke-width="1.5"/>`);
+  drawText(b, { text: "浪人", font: fonts["shippori-mincho"], size: 30, x: 552, y: 32, fill: PALETTE.pink, vertical: true, informational: false, className: "flk1" });
+  b.raw(`<rect x="754" y="186" width="34" height="56" rx="4" fill="#0B0D16" stroke="${PALETTE.cyan}" stroke-width="1.5"/>`);
+  drawText(b, { text: "夜", font: fonts["shippori-mincho"], size: 28, x: 771, y: 198, fill: PALETTE.cyan, vertical: true, informational: false, className: "flk2" });
+  // Display name: one display face, paper-white first name and pink surname.
   const nameX = 56;
-  const firstW = drawText(b, { text: vm.identity.firstName, font: fonts["montserrat-black"], size: 54, x: nameX, y: 150, fill: PALETTE.paper, field: "identity.firstName", maxWidth: 520 });
-  drawText(b, { text: vm.identity.surname, font: fonts["montserrat-light"], size: 54, x: round(nameX + firstW + 16), y: 150, fill: PALETTE.paper, field: "identity.surname", maxWidth: 520 - firstW - 16 });
-  drawText(b, { text: vm.identity.tagline, font: fonts["jetbrains-mono"], size: 17, x: nameX + 2, y: 184, fill: PALETTE.cyan, field: "identity.tagline", maxWidth: 420 });
-
+  const nameSize = 44;
+  const gap = 18;
+  const firstW = drawText(b, { text: vm.identity.firstName, font: fonts["hero-display"], size: nameSize, x: nameX, y: 138, fill: PALETTE.paper, field: "identity.firstName", maxWidth: 440 });
+  const surW = drawText(b, { text: vm.identity.surname, font: fonts["hero-display"], size: nameSize, x: round(nameX + firstW + gap), y: 138, fill: PALETTE.pink, field: "identity.surname", maxWidth: 440 - firstW - gap });
+  // Katana stroke: a crisp line that cuts under the name, drawn once left to right,
+  // ending in the red seal (hanko) that signs the name.
+  const lineEnd = round(nameX + firstW + gap + surW);
+  b.raw(`<path class="stroke" pathLength="100" d="M${nameX} 156 H${lineEnd}" fill="none" stroke="${PALETTE.pink}" stroke-width="6" stroke-linecap="round" opacity="0.28"/>`);
+  b.raw(`<path class="stroke" pathLength="100" d="M${nameX} 156 H${lineEnd}" fill="none" stroke="${PALETTE.paper}" stroke-width="2" stroke-linecap="round"/>`);
+  b.raw(`<rect x="${lineEnd + 14}" y="136" width="40" height="40" rx="5" fill="${PALETTE.red}"/>`);
+  drawText(b, { text: "刃", font: fonts["shippori-mincho"], size: 26, x: lineEnd + 34, y: 164, fill: PALETTE.paper, anchor: "middle", informational: false });
+  drawText(b, { text: vm.identity.tagline, font: fonts["jetbrains-mono"], size: 17, x: nameX + 2, y: 188, fill: PALETTE.cyan, field: "identity.tagline", maxWidth: 420 });
   // Vertical katakana down the right edge.
-  drawText(b, { text: vm.identity.katakana, font: fonts["shippori-mincho"], size: 22, x: 820, y: 30, fill: PALETTE.pink, vertical: true, informational: false, field: "identity.katakana" });
-
-  // Red seal (hanko) bottom-right.
-  b.raw(`<rect x="762" y="250" width="46" height="46" rx="6" fill="${PALETTE.red}"/>`);
-  drawText(b, { text: "刃", font: fonts["shippori-mincho"], size: 30, x: 785, y: 285, fill: PALETTE.paper, anchor: "middle", informational: false });
-
+  drawText(b, { text: vm.identity.katakana, font: fonts["shippori-mincho"], size: 20, x: 818, y: 24, fill: PALETTE.pink, vertical: true, informational: false, field: "identity.katakana" });
   return b.build();
 }

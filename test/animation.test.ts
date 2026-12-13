@@ -45,13 +45,13 @@ describe("Animation timing (Req 2.5, 3.2, 3.3, 12.1, 12.3, 12.6)", () => {
     }
   });
 
-  it("draws the katana slash in ~1.2s and holds it (Req 2.5)", () => {
-    const m = /animation:slash\s+([\d.]+)s[^;}]*/.exec(styleOf(hero.svg));
+  it("draws the katana-stroke underline in ~1.2s and holds it (Req 2.5)", () => {
+    const m = /animation:stroke\s+([\d.]+)s[^;}]*/.exec(styleOf(hero.svg));
     expect(m).not.toBeNull();
     expect(parseFloat((m as RegExpExecArray)[1])).toBeCloseTo(1.2, 5);
     expect((m as RegExpExecArray)[0]).toContain("forwards");
-    // The slash's resting state is fully drawn (offset 0) for the reduced-motion frame (Req 12.4).
-    expect(styleOf(hero.svg)).toMatch(/\.slash\{[^}]*stroke-dashoffset:0/);
+    // The stroke's resting state is fully drawn (offset 0) for the reduced-motion frame (Req 12.4).
+    expect(styleOf(hero.svg)).toMatch(/\.stroke\{[^}]*stroke-dashoffset:0/);
   });
 
   it("holds each ticker line >=2.5s and keeps transitions <=0.4s (Req 3.2, 3.3)", () => {

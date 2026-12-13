@@ -32,6 +32,14 @@
       "license": "OFL-1.1",
       "version": "Version 2.305",
       "sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+    },
+    "hero-display": {
+      "file": "fonts/ZenDots-Regular.ttf",
+      "family": "Zen Dots",
+      "weight": 400,
+      "license": "OFL-1.1",
+      "version": "Version 1.000",
+      "sha256": "2f81a9f4c26f302d87a40792e048cd7193c886aa50fa6792a4b4fb6266c25609"
     }
   }
 }

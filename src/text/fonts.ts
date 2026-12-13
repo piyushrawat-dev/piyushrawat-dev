@@ -3,14 +3,15 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import opentype from "opentype.js";
 
-/** The four Theme_Font roles the Generator uses. */
-export type FontRole = "montserrat-black" | "montserrat-light" | "shippori-mincho" | "jetbrains-mono";
+/** The five Theme_Font roles the Generator uses. */
+export type FontRole = "montserrat-black" | "montserrat-light" | "shippori-mincho" | "jetbrains-mono" | "hero-display";
 
 export const FONT_ROLES: FontRole[] = [
   "montserrat-black",
   "montserrat-light",
   "shippori-mincho",
   "jetbrains-mono",
+  "hero-display",
 ];
 
 export type FontSet = Record<FontRole, opentype.Font>;
